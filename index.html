@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDeploy — Cloud Hosting by Msrfteam</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#0b0d17',
+            surface: '#121526',
+            border: '#1f243d',
+            accent: '#6366f1',
+            emeraldGlow: '#10b981',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0d17;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.08), transparent 35%);
+    }
+    .glass-card {
+      background: rgba(18, 21, 38, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+  </style>
+</head>
+<body class="text-slate-200 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-white/5 bg-[#0b0d17]/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-indigo-600 font-mono text-sm font-bold text-slate-950 shadow-lg shadow-indigo-500/20">
+          M
+        </div>
+        <div>
+          <span class="block text-base font-bold tracking-tight text-white">MDeploy</span>
+          <span class="block text-[10px] font-semibold tracking-widest text-slate-400 uppercase">Cloud Hosting</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium text-slate-400 md:flex">
+        <a href="#workflow" class="transition hover:text-white">How it works</a>
+        <a href="#templates" class="transition hover:text-white">Templates</a>
+        <a href="#specs" class="transition hover:text-white">Requirements</a>
+        <a href="#plans" class="transition hover:text-white">Plans</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://deploy.msrfteam.com" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 transition hover:text-white">
+          Sign in
+        </a>
+        <a href="https://deploy.msrfteam.com" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition hover:bg-indigo-500">
+          + New Deploy
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-20 pb-24">
+    <div class="mx-auto max-w-6xl px-6 text-center">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-400">
+        <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+        Live container engine · Instant *.msrfteam.cc.cd SSL
+      </div>
+
+      <h1 class="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+        Deploy Git repos as <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">isolated containers</span> in seconds.
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-base text-slate-400 sm:text-lg">
+        Point MDeploy at your repository — we detect your stack, build the container, verify health on port <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-indigo-300">3000</code>, and publish live with zero config.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="https://deploy.msrfteam.com" class="rounded-xl bg-indigo-600 px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-indigo-600/25 transition hover:bg-indigo-500">
+          Start Deploying Free →
+        </a>
+        <a href="#templates" class="glass-card rounded-xl px-7 py-3.5 text-sm font-semibold text-slate-200 transition hover:bg-white/5">
+          Browse 25+ Templates
+        </a>
+      </div>
+
+      <!-- Terminal / Build Preview -->
+      <div class="glass-card mx-auto mt-14 max-w-3xl overflow-hidden rounded-2xl text-left shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/5 bg-white/[0.02] px-4 py-3">
+          <div class="flex items-center gap-2">
+            <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
+            <span class="h-3 w-3 rounded-full bg-amber-500/80"></span>
+            <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400">build-stream — my-awesome-app</span>
+          </div>
+          <span class="font-mono text-xs text-emerald-400">● Live · updates every 4s</span>
+        </div>
+        <div class="space-y-2 p-6 font-mono text-xs sm:text-sm">
+          <p class="text-slate-400">$ mdeploy push github.com/msrabubakr/my-awesome-app --branch main</p>
+          <p class="text-indigo-400">[1/3] Cloning repository & detecting Dockerfile / package.json...</p>
+          <p class="text-slate-300">[2/3] Building isolated container image (14.2s)...</p>
+          <p class="text-slate-300">[2/3] Verifying HTTP health check on 0.0.0.0:3000... <span class="text-emerald-400">OK (120ms)</span></p>
+          <p class="text-emerald-400 font-semibold">[3/3] Published! Live at → https://my-awesome-app.msrfteam.cc.cd</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How Deploys Work -->
+  <section id="workflow" class="border-t border-white/5 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="mb-12 text-center">
+        <h2 class="text-3xl font-bold text-white">Three quick steps to production</h2>
+        <p class="mt-2 text-slate-400">No complex YAML pipelines or server management required.</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/15 font-mono font-bold text-indigo-400">1</div>
+          <h3 class="text-lg font-semibold text-white">Clone & Detect</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Connect GitHub or paste a Git URL. MDeploy automatically detects <code class="text-slate-200">Dockerfile</code>, <code class="text-slate-200">package.json</code>, or <code class="text-slate-200">requirements.txt</code>.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/15 font-mono font-bold text-indigo-400">2</div>
+          <h3 class="text-lg font-semibold text-white">Build & Verify</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Your app is packaged into an isolated container with real-time build logs and verified to respond on port <code class="text-slate-200">3000</code> within 45s.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 transition">
+          <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 font-mono font-bold text-emerald-400">3</div>
+          <h3 class="text-lg font-semibold text-white">Instant Publish</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Immediately accessible worldwide at <code class="text-emerald-400">name.msrfteam.cc.cd</code> under your workspace or team resource limits.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- One-Click Templates & Repo Requirements -->
+  <section id="templates" class="border-t border-white/5 py-20">
+    <div class="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-2">
+      <!-- Templates -->
+      <div class="glass-card rounded-2xl p-8">
+        <span class="rounded-md bg-indigo-500/15 px-2.5 py-1 font-mono text-xs font-medium text-indigo-400">25+ PLATFORMS & STARTERS</span>
+        <h3 class="mt-4 text-2xl font-bold text-white">Deploy from Template</h3>
+        <p class="mt-2 text-sm text-slate-400">
+          Skip the repository — launch pre-configured self-hosted tools and starter stacks in a single click.
+        </p>
+
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3.5">
+            <div class="text-sm font-semibold text-white">IT Tools</div>
+            <div class="mt-1 text-xs text-slate-500">Developer utilities</div>
+          </div>
+          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3.5">
+            <div class="text-sm font-semibold text-white">Linkding</div>
+            <div class="mt-1 text-xs text-slate-500">Bookmark manager</div>
+          </div>
+          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3.5">
+            <div class="text-sm font-semibold text-white">Nginx Static</div>
+            <div class="mt-1 text-xs text-slate-500">Fast static sites</div>
+          </div>
+          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3.5">
+            <div class="text-sm font-semibold text-white">Node.js / Next</div>
+            <div class="mt-1 text-xs text-slate-500">Full-stack JS</div>
+          </div>
+          <div class="rounded-xl border border-white/5 bg-white/[0.02] p-3.5">
+            <div class="text-sm font-semibold text-white">Python FastAPI</div>
+            <div class="mt-1 text-xs text-slate-500">API & AI backends</div>
+          </div>
+          <div class="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3.5">
+            <div class="text-sm font-semibold text-indigo-300">+20 More</div>
+            <div class="mt-1 text-xs text-indigo-400/80">Explore catalog →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Repo Requirements -->
+      <div id="specs" class="glass-card rounded-2xl p-8">
+        <span class="rounded-md bg-emerald-500/15 px-2.5 py-1 font-mono text-xs font-medium text-emerald-400">ZERO-FRICTION RUNTIME</span>
+        <h3 class="mt-4 text-2xl font-bold text-white">Simple Repo Requirements</h3>
+        <p class="mt-2 text-sm text-slate-400">
+          Keep your codebase clean. If it runs locally in foreground, it runs on MDeploy.
+        </p>
+
+        <ul class="mt-6 space-y-4 text-sm text-slate-300">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400">✓</span>
+            <span>A <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-white">Dockerfile</code> in your repository root, or a valid <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-white">package.json</code> / <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-white">requirements.txt</code>.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400">✓</span>
+            <span>Your application listens on port <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-indigo-300">3000</code> across all interfaces (<code class="font-mono text-xs">0.0.0.0</code>).</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400">✓</span>
+            <span>Start command executes in the foreground (no background daemons).</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 text-emerald-400">✓</span>
+            <span>Personal workspaces or shared <strong class="text-white">Teams</strong> quotas supported out of the box.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tier Plans -->
+  <section id="plans" class="border-t border-white/5 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="mb-12 text-center">
+        <h2 class="text-3xl font-bold text-white">Predictable Container Tiers</h2>
+        <p class="mt-2 text-slate-400">Scale cleanly from lightweight templates to heavy compute workloads.</p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs font-semibold text-slate-400">TIER S</div>
+          <div class="mt-2 text-2xl font-bold text-white">Starter</div>
+          <p class="mt-2 text-xs text-slate-400">Ideal for static sites, bots & 1-click templates.</p>
+          <ul class="mt-5 space-y-2 border-t border-white/5 pt-4 text-xs text-slate-300">
+            <li>• 0.5 vCPU / 512 MB RAM</li>
+            <li>• Free <code class="text-slate-400">*.msrfteam.cc.cd</code></li>
+            <li>• Automated SSL & logs</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs font-semibold text-indigo-400">TIER M</div>
+          <div class="mt-2 text-2xl font-bold text-white">Standard</div>
+          <p class="mt-2 text-xs text-slate-400">For Node.js, Python APIs & full-stack web apps.</p>
+          <ul class="mt-5 space-y-2 border-t border-white/5 pt-4 text-xs text-slate-300">
+            <li>• 1 vCPU / 1 GB RAM</li>
+            <li>• GitHub branch auto-deploy</li>
+            <li>• Team workspace support</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs font-semibold text-purple-400">TIER L</div>
+          <div class="mt-2 text-2xl font-bold text-white">Pro</div>
+          <p class="mt-2 text-xs text-slate-400">High-traffic services & multi-container apps.</p>
+          <ul class="mt-5 space-y-2 border-t border-white/5 pt-4 text-xs text-slate-300">
+            <li>• 2 vCPU / 4 GB RAM</li>
+            <li>• Priority build queue</li>
+            <li>• Extended app slots</li>
+          </ul>
+        </div>
+
+        <div class="glass-card relative rounded-2xl border-indigo-500/40 p-6">
+          <span class="absolute -top-3 right-4 rounded-full bg-indigo-600 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase">Flagship</span>
+          <div class="font-mono text-xs font-semibold text-emerald-400">TIER XL</div>
+          <div class="mt-2 text-2xl font-bold text-white">Enterprise XL</div>
+          <p class="mt-2 text-xs text-slate-400">Maximum throughput for heavy backends & AI gateways.</p>
+          <ul class="mt-5 space-y-2 border-t border-white/5 pt-4 text-xs text-slate-300">
+            <li>• 4+ vCPU / 8+ GB RAM</li>
+            <li>• Custom quota allocation</li>
+            <li>• Admin & workspace control</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-10 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-6xl px-6 flex flex-col items-center justify-between gap-4 sm:flex-row">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-slate-300">MDeploy Cloud Hosting</span>
+        <span>·</span>
+        <span>Powered by <a href="https://msrfteam.com" class="text-indigo-400 hover:underline">Msrfteam</a></span>
+      </div>
+      <div>© 2026 Msrfteam Ecosystem. All rights reserved.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
